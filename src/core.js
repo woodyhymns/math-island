@@ -1,12 +1,12 @@
 (function (root) {
   'use strict';
-  const key='math-island.rc.0.2.2.1';
+  const key='math-island.rc.0.3.0.1';
   const levels=['起步','进阶','挑战'];
   const topics=6, rounds=3;
   const groupStart=(level,topic)=>(level*topics+topic)*rounds;
   const coords=i=>({level:Math.floor(i/(topics*rounds)),topic:Math.floor(i/rounds)%topics,round:i%rounds});
   function progress(modules,storage) {
-    const state={motion:null},pending=new Set();
+    const state={motion:null,sound:true},pending=new Set();
     let persistent=true;
     const ids=new Map(modules.map(m=>[m.id,new Set(m.lessons.map(q=>q.id))]));
     for(const m of modules)state[m.id]={done:[],current:null};
@@ -19,6 +19,7 @@
         if(raw===null)return db;
         const data=JSON.parse(raw);
         if(!data||typeof data!=='object'||Array.isArray(data))throw Error('Unknown progress format');
+        if(!pending.has('sound')&&typeof data.sound==='boolean')state.sound=data.sound;
         if(!pending.has('motion')&&typeof data.motion==='boolean')state.motion=data.motion;
         for(const m of modules){
           const incoming=data[m.id],valid=ids.get(m.id),local=state[m.id];
@@ -86,8 +87,9 @@
       if(index>=0)return index;
       return Math.max(0,m.lessons.findIndex((q,i)=>!done(m,i)));
     }
+    function sound(value){edit('sound',()=>{state.sound=value;});}
     function motion(value){edit('motion',()=>{state.motion=value;});}
-    return {state,refresh,done,score,stars,first,enter,complete,nextIndex,resume,motion,get persistent(){return persistent;}};
+    return {state,refresh,done,score,stars,first,enter,complete,nextIndex,resume,motion,sound,get persistent(){return persistent;}};
   }
   const core={key,levels,topics,rounds,groupStart,coords,progress};
   if(typeof module!=='undefined')module.exports=core;

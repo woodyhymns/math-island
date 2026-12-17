@@ -153,7 +153,7 @@
         if(kind==='ten'||kind==='bridge')full=start===0?red||s.filled.includes(pos):j<b&&!s.moved.includes(pos);
         const mark=s.marks.indexOf(pos);
         const item=full?apple(!red):'';
-        if(kind==='combine'&&full)return btn('mark-'+pos,item+(mark>=0?`<b>${mark+1}</b>`:''),'cell fruit '+(mark>=0?'marked':''),`${lock} aria-pressed="${mark>=0}" aria-label="第 ${pos+1} 格，${red?'红':'黄'}苹果"`);
+        if(kind==='combine'&&full)return btn('mark-'+pos,item+(mark>=0?`<b>${mark+1}</b>`:''),'cell fruit '+(red?'red-fruit ':'gold-fruit ')+(mark>=0?'marked':''),`${lock} aria-pressed="${mark>=0}" aria-label="第 ${pos+1} 格，${red?'红':'黄'}苹果"`);
         if((kind==='ten'||kind==='bridge')&&!red&&(!start||full)){
           const label=kind==='ten'?(full?'取回':'放入')+'一个黄苹果':start||!full?'移到第一框':'移回第二框';
           return btn('spot-'+pos,item||icon('plus',23),'cell editable',`${solved||(start&&s.n===10-a)?'disabled':''} aria-label="${label}，第 ${j+1} 格"`);
